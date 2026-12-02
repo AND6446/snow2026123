@@ -1,0 +1,844 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<meta charset="utf-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Новогодний спринт</title>
+<style type="text/css">
+  html, body { margin: 0; padding: 0; }
+  /* Макет для печати на листе A4, альбомная ориентация */
+  @page { size: A4 landscape; margin: 8mm; }
+  body {
+    min-height: 100%;
+    font-family: Arial, "Helvetica Neue", Helvetica, Tahoma, Verdana, sans-serif;
+    color: #16324a;
+    background-color: #dcecfb;
+    background-image: -webkit-linear-gradient(top, #bcd8f2 0%, #dcecfb 45%, #f5faff 100%);
+    background-image: linear-gradient(to bottom, #bcd8f2 0%, #dcecfb 45%, #f5faff 100%);
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    overflow-x: hidden;
+    -webkit-text-size-adjust: 100%;
+  }
+  @media print {
+    html, body { width: 281mm; height: 194mm; margin: 0; }
+    body { background: #dcecfb !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; overflow: hidden; }
+    .wrap { padding: 5mm 2mm 0; }
+    .eyebrow { font-size: 9pt; }
+    h1 { margin: 5pt 0; font-size: 22pt; }
+    .lede { font-size: 10pt; }
+    .tools { display: none; }
+    .scene { padding-top: 2mm; }
+    .bank { bottom: 8px; }
+    .snow { position: absolute; }
+  }
+  /* ---------- снег ---------- */
+  .snow {
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 0;
+  }
+  .snow i {
+    position: absolute;
+    top: -12px;
+    display: block;
+    border-radius: 50%;
+    background: #ffffff;
+    animation: fall linear infinite;
+  }
+  @keyframes fall {
+    from { transform: translate3d(0, 0, 0); }
+    to   { transform: translate3d(20px, 106vh, 0); }
+  }
+  /* ---------- шапка страницы ---------- */
+  .wrap {
+    position: relative;
+    z-index: 1;
+    padding: 26px 12px 0;
+    text-align: center;
+  }
+  .head {
+    max-width: 620px;
+    margin: 0 auto;
+  }
+  .eyebrow {
+    margin: 0;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: #5b83a5;
+  }
+  h1 {
+    margin: 10px 0 8px;
+    font-size: 30px;
+    line-height: 1.1;
+    font-weight: bold;
+  }
+  .lede {
+    margin: 0;
+    font-size: 15px;
+    line-height: 1.5;
+    color: #40647f;
+  }
+  .tools { margin: 14px 0 0; }
+  .btn {
+    font-family: Arial, "Helvetica Neue", Helvetica, Tahoma, Verdana, sans-serif;
+    font-size: 13px;
+    color: #1d4a6b;
+    background: #ffffff;
+    border: 1px solid #a8c6e0;
+    border-radius: 999px;
+    padding: 7px 16px;
+    cursor: pointer;
+  }
+  .btn:hover { background: #f2f9ff; }
+  /* ---------- сцена ---------- */
+  .scene {
+    position: relative;
+    padding: 8px 0 34px;
+  }
+  .bank {
+    position: absolute;
+    left: -8%;
+    right: -8%;
+    bottom: 16px;
+    height: 92px;
+    background: #ffffff;
+    border-radius: 50% 50% 0 0 / 78px 78px 0 0;
+    box-shadow: 0 -8px 30px rgba(120, 160, 200, .18);
+    z-index: 1;
+  }
+  .row {
+    position: relative;
+    z-index: 2;
+    font-size: 0;
+    text-align: center;
+    white-space: nowrap;
+  }
+  /* ---------- снеговик ---------- */
+  .snowman {
+    display: inline-block;
+    vertical-align: bottom;
+    text-align: center;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    user-select: none;
+  }
+  .snowman:focus { outline: 2px dashed #3f7fbf; outline-offset: 6px; }
+  .stage {
+    display: block;
+    margin: 0 auto;
+    position: relative;
+  }
+  .tilt {
+    display: block;
+    height: 100%;
+    transform-origin: bottom center;
+  }
+  .inner {
+    display: block;
+    height: 100%;
+    transform-origin: bottom center;
+  }
+  .figure {
+    display: block;
+    width: 100%;
+    height: 100%;
+    transform-origin: bottom center;
+    animation: sway 6s ease-in-out infinite alternate;
+    filter: drop-shadow(0 8px 12px rgba(105, 145, 190, .2));
+  }
+  @keyframes sway {
+    from { transform: rotate(-1.3deg); }
+    to   { transform: rotate(1.3deg); }
+  }
+  .snowman:hover .inner { transform: scale(1.035); }
+  .push-left, .push-right { transform-box: fill-box; transform-origin: center top; }
+  .snowman.jump .push-left { animation: pole-push-left .64s ease-in-out; }
+  .snowman.jump .push-right { animation: pole-push-right .64s ease-in-out; }
+  @keyframes pole-push-left {
+    0%, 100% { transform: rotate(0deg); }
+    20% { transform: rotate(-8deg); }
+    48% { transform: rotate(24deg); }
+    72% { transform: rotate(12deg); }
+  }
+  @keyframes pole-push-right {
+    0%, 100% { transform: rotate(0deg); }
+    20% { transform: rotate(8deg); }
+    48% { transform: rotate(-24deg); }
+    72% { transform: rotate(-12deg); }
+  }
+  .snowman.jump .inner {
+    animation: jump .64s cubic-bezier(.32, .68, .42, 1);
+  }
+  .snowman.shklov-jump.jump .inner {
+    animation: shklov-flight 1.35s cubic-bezier(.28, .65, .35, 1) both;
+  }
+  @keyframes shklov-flight {
+    0% { transform: translateY(0) rotate(0deg) scale(1); }
+    14% { transform: translateY(8px) rotate(0deg) scale(1.06, .92); }
+    48% { transform: translateY(-190px) rotate(360deg) scale(1.02); }
+    72% { transform: translateY(-155px) rotate(540deg) scale(1); }
+    100% { transform: translateY(0) rotate(720deg) scale(1); }
+  }
+  @keyframes jump {
+    0%   { transform: translateX(0) translateY(0) scale(1, 1); }
+    12%  { transform: translateX(-2px) translateY(2px) scale(1.05, .94); }
+    28%  { transform: translateX(2px) translateY(-12%) scale(.96, 1.06); }
+    68%  { transform: translateX(32px) translateY(-5%) scale(1, 1); }
+    100% { transform: translateX(54px) translateY(0) scale(1, 1); }
+  }
+  /* ---------- мимика ---------- */
+  .mouth-smile, .mouth-cry, .tear, .cheek { display: none; }
+  .snowman.smile .mouth-neutral,
+  .snowman.cry .mouth-neutral { display: none; }
+  .snowman.smile .mouth-smile { display: block; }
+  .snowman.smile .cheek { display: block; }
+  .snowman.cry .mouth-cry { display: block; }
+  .snowman.cry .tear {
+    display: block;
+    animation: tear 1.6s ease-in infinite;
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+  .snowman.cry .t1 { animation-delay: 0s; }
+  .snowman.cry .t2 { animation-delay: .18s; }
+  .snowman.cry .t3 { animation-delay: .72s; }
+  .snowman.cry .t4 { animation-delay: .9s; }
+  @keyframes tear {
+    0%   { opacity: 0; transform: translateY(-2px) scale(.5); }
+    16%  { opacity: 1; transform: translateY(1px) scale(1); }
+    76%  { opacity: .85; transform: translateY(17px) scale(1.05); }
+    100% { opacity: 0; transform: translateY(25px) scale(.9); }
+  }
+  /* ---------- подпись города ---------- */
+  .name {
+    display: block;
+    margin: 8px 0 0;
+    font-weight: bold;
+    letter-spacing: 1px;
+    white-space: nowrap;
+    line-height: 1.2;
+  }
+  /* ---------- ёлка с подарком ---------- */
+  .xtree {
+    display: inline-block;
+    vertical-align: bottom;
+    text-align: center;
+  }
+  .tree-fig {
+    display: block;
+    width: 100%;
+    height: 100%;
+    transform: scaleX(2);
+    transform-origin: center bottom;
+    filter: drop-shadow(0 10px 16px rgba(88, 128, 172, .26));
+  }
+  .tree-fig .bulb { animation: blink 2.6s ease-in-out infinite; }
+  .tree-fig .star-glow { animation: starGlow 2.2s ease-in-out infinite; }
+  .tree-fig .rays { animation: rays 1.6s ease-in-out infinite; }
+  .tree-fig .spark { animation: spark 1.9s ease-in-out infinite; }
+  .gift-hit { cursor: pointer; }
+  .gift-hit:focus { outline: none; }
+  .gift-base, .gift-lid, .gift-bow, .gift-question { transform-box: fill-box; }
+  .gift-base, .gift-bow { transform-origin: center bottom; }
+  .gift-lid { transform-origin: center bottom; }
+  .gift-question { opacity: 0; transform-origin: center bottom; font-size: 68px; }
+  .xtree.open .gift-base, .xtree.open .gift-bow { animation: gift-hop 1.05s ease-out; }
+  .xtree.open .gift-lid { animation: lid-open 1.05s ease-out; }
+  .xtree.open .gift-question { animation: question-pop 1.4s ease-out; }
+  @keyframes gift-hop {
+    0%, 100% { transform: translateY(0) scale(1); }
+    28% { transform: translateY(-32px) scale(1.06); }
+    55% { transform: translateY(-25px) scale(1.02); }
+    78% { transform: translateY(0) scale(.96, 1.04); }
+  }
+  @keyframes lid-open {
+    0%, 20% { transform: translateY(0) rotate(0); }
+    55%, 100% { transform: translateY(-20px) rotate(-22deg); }
+  }
+  @keyframes question-pop {
+    0%, 24% { opacity: 0; transform: translateY(12px) scale(.3); }
+    45% { opacity: 1; transform: translateY(-55px) scale(1.25); }
+    70% { opacity: 1; transform: translateY(-95px) scale(1); }
+    100% { opacity: 0; transform: translateY(-135px) scale(.8); }
+  }
+  @keyframes blink {
+    0%, 100% { opacity: .28; }
+    50%      { opacity: 1; }
+  }
+  @keyframes starGlow {
+    0%, 100% { opacity: .45; }
+    50%      { opacity: .95; }
+  }
+  @keyframes rays {
+    0%, 100% { opacity: .3; }
+    50%      { opacity: .95; }
+  }
+  @keyframes spark {
+    0%   { opacity: 0; }
+    45%  { opacity: .95; }
+    100% { opacity: 0; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .figure { animation: none; }
+    .push-left, .push-right { animation: none !important; }
+    .snow i { display: none; }
+    .snowman.cry .tear { animation: none; opacity: 1; transform: translateY(8px); }
+    .tree-fig .bulb, .tree-fig .star-glow, .tree-fig .rays, .tree-fig .spark { animation: none; }
+    .tree-fig .spark { opacity: .8; }
+  }
+</style>
+</head>
+<body>
+<div class="snow" aria-hidden="true"></div>
+<div class="wrap">
+  <div class="head">
+    <p class="eyebrow">Зимняя открытка</p>
+    <h1>Новогодний спринт</h1>
+    <p class="lede">Все снеговики одного роста: нажмите на любого — он оттолкнётся палками и поедет на лыжах.</p>
+    <p class="tools"><button type="button" class="btn" id="mute">Звук: включён</button></p>
+  </div>
+  <div class="scene">
+    <div class="bank" aria-hidden="true"></div>
+    <div class="row" id="row"></div>
+  </div>
+</div>
+<script type="text/javascript">
+(function () {
+  "use strict";
+  /* шесть фигур: рост по возрастанию, у каждой своя одежда */
+  var NAMES = ["Кировское райпо", "Кличевское райпо", "Мстиславское райпо", "Могилевское райпо", "Чаусское райпо", "Шкловское райпо"];
+  var FIGURES = [
+    { s: 0.60, tilt: -4, hat: "beanie",  hc: "#d9534f", hc2: "#f7e7cf", scarf: "#2f7f6f", scarf2: "#f7e7cf", mitt: "#2f7f6f", btn: "#3a5170", nc: "#1f6659" },
+    { s: 0.68, tilt:  3, hat: "bucket",  hc: "#a9b8c9", hc2: "#8a9cb0", scarf: "#c98a12", scarf2: "#fdf3dc", mitt: "#c98a12", btn: "#43536b", nc: "#94650c" },
+    { s: 0.76, tilt: -2, hat: "muffs",   hc: "#2b8ca8", hc2: "#f4f7fb", scarf: "#c9557c", scarf2: "#fde9ef", mitt: "#c9557c", btn: "#3d4f68", nc: "#a73f63" },
+    { s: 0.84, tilt:  4, hat: "pointed", hc: "#3f6fb5", hc2: "#eef4fb", scarf: "#c94a4a", scarf2: "#fbe1e1", mitt: "#c94a4a", btn: "#37455c", nc: "#a93a3a" },
+    { s: 0.92, tilt: -3, hat: "top",     hc: "#2f3746", hc2: "#d9534f", scarf: "#2f7f6f", scarf2: "#f7e7cf", mitt: "#2f7f6f", btn: "#3a4a62", nc: "#1f6659" },
+    { s: 1.00, tilt:  2, hat: "knit",    hc: "#e0a530", hc2: "#fdf3dc", scarf: "#3f6fb5", scarf2: "#e6eefa", mitt: "#3f6fb5", btn: "#3a4a62", nc: "#2f5b99" }
+  ];
+  /* большие — три самых высоких */
+  var BIG_FROM = 3;
+  /* ---------- рисунок ---------- */
+  function scarfSVG(f) {
+    return ''
+      + '<path d="M40 88 C52 105 88 105 100 88 L102 100 C88 118 52 118 38 100 Z" fill="' + f.scarf + '"/>'
+      + '<path d="M44 93 C56 110 86 110 98 93" fill="none" stroke="' + f.scarf2 + '" stroke-width="3.5" opacity=".9"/>'
+      + '<g transform="rotate(7 92 118)">'
+      +   '<rect x="84" y="98" width="18" height="40" rx="8" fill="' + f.scarf + '"/>'
+      +   '<g stroke="' + f.scarf2 + '" stroke-width="3" stroke-linecap="round">'
+      +     '<path d="M88 141 l-1 7"/>'
+      +     '<path d="M93 142 l-1 7"/>'
+      +     '<path d="M98 141 l-1 7"/>'
+      +   '</g>'
+      + '</g>';
+  }
+  function faceSVG() {
+    return ''
+      + '<g class="cheek">'
+      +   '<circle cx="53" cy="70" r="6.5" fill="#f4a0b4" opacity=".55"/>'
+      +   '<circle cx="87" cy="70" r="6.5" fill="#f4a0b4" opacity=".55"/>'
+      + '</g>'
+      + '<circle cx="60" cy="54" r="4.2" fill="#2b3444"/>'
+      + '<circle cx="80" cy="54" r="4.2" fill="#2b3444"/>'
+      + '<path d="M69 59 L92 65.5 L69 72 Z" fill="#f2913d" stroke="#dd7f2c" stroke-width="1" stroke-linejoin="round"/>'
+      + '<path class="mouth-neutral" d="M61 82 q9 2 18 0" fill="none" stroke="#2b3444" stroke-width="3.2" stroke-linecap="round"/>'
+      + '<path class="mouth-smile" d="M57 78 q13 16 26 0" fill="none" stroke="#2b3444" stroke-width="3.4" stroke-linecap="round"/>'
+      + '<path class="mouth-cry" d="M59 87 q11 -10 22 0" fill="none" stroke="#2b3444" stroke-width="3.2" stroke-linecap="round"/>'
+      + '<ellipse class="tear t1" cx="57" cy="63" rx="3.2" ry="4.6" fill="#77c2ee"/>'
+      + '<ellipse class="tear t2" cx="83" cy="63" rx="3.2" ry="4.6" fill="#77c2ee"/>'
+      + '<ellipse class="tear t3" cx="57" cy="63" rx="3.2" ry="4.6" fill="#77c2ee"/>'
+      + '<ellipse class="tear t4" cx="83" cy="63" rx="3.2" ry="4.6" fill="#77c2ee"/>';
+  }
+  function hatSVG(f) {
+    if (f.hat === "beanie") {
+      return ''
+        + '<path d="M44 40 C44 18 55 6 70 6 C85 6 96 18 96 40 Z" fill="' + f.hc + '"/>'
+        + '<rect x="42" y="32" width="56" height="12" rx="6" fill="' + f.hc2 + '"/>'
+        + '<circle cx="70" cy="7" r="7.5" fill="' + f.hc2 + '"/>';
+    }
+    if (f.hat === "top") {
+      return ''
+        + '<rect x="50" y="0" width="40" height="31" rx="4" fill="' + f.hc + '"/>'
+        + '<rect x="50" y="21" width="40" height="7" fill="' + f.hc2 + '"/>'
+        + '<rect x="39" y="29" width="62" height="9" rx="4.5" fill="' + f.hc + '"/>';
+    }
+    if (f.hat === "bucket") {
+      return ''
+        + '<path d="M47 37 L55 2 L85 2 L93 37 Z" fill="' + f.hc + '"/>'
+        + '<rect x="44" y="30" width="52" height="9" rx="4.5" fill="' + f.hc2 + '"/>';
+    }
+    if (f.hat === "muffs") {
+      return ''
+        + '<path d="M46 43 Q70 13 94 43" fill="none" stroke="' + f.hc + '" stroke-width="6" stroke-linecap="round"/>'
+        + '<circle cx="44" cy="46" r="9" fill="' + f.hc2 + '"/>'
+        + '<circle cx="96" cy="46" r="9" fill="' + f.hc2 + '"/>'
+        + '<circle cx="44" cy="46" r="3.6" fill="' + f.hc + '"/>'
+        + '<circle cx="96" cy="46" r="3.6" fill="' + f.hc + '"/>';
+    }
+    if (f.hat === "pointed") {
+      return ''
+        + '<path d="M46 40 C48 22 58 12 84 4 C91 20 94 30 94 40 Z" fill="' + f.hc + '"/>'
+        + '<rect x="43" y="32" width="52" height="11" rx="5.5" fill="' + f.hc2 + '"/>'
+        + '<circle cx="84" cy="5" r="6.5" fill="' + f.hc2 + '"/>';
+    }
+    return ''
+      + '<path d="M43 40 C43 16 55 4 70 4 C85 4 97 16 97 40 Z" fill="' + f.hc + '"/>'
+      + '<rect x="41" y="32" width="58" height="12" rx="6" fill="' + f.hc2 + '"/>'
+      + '<circle cx="59" cy="9" r="6.5" fill="' + f.hc2 + '"/>'
+      + '<circle cx="81" cy="9" r="6.5" fill="' + f.hc2 + '"/>';
+  }
+  function svgFor(f, i) {
+    var uid = "sm" + i + "g";
+    return ''
+      + '<svg class="figure" viewBox="0 0 140 240" preserveAspectRatio="xMidYMax meet" aria-hidden="true" focusable="false">'
+      +   '<defs>'
+      +     '<radialGradient id="' + uid + '" cx="34%" cy="26%" r="78%">'
+      +       '<stop offset="0" stop-color="#ffffff"/>'
+      +       '<stop offset=".62" stop-color="#f2f9ff"/>'
+      +       '<stop offset="1" stop-color="#d3e3f4"/>'
+      +     '</radialGradient>'
+      +   '</defs>'
+      +   '<ellipse cx="70" cy="234" rx="58" ry="7" fill="#b7cfe8" opacity=".55"/>'
+      +   '<g class="skis" stroke-linecap="round" stroke-linejoin="round">'
+      +     '<path d="M18 230 Q70 222 126 230 L134 234 Q77 228 13 237 Z" fill="#d94b4b" stroke="#9c3030" stroke-width="2"/>'
+      +     '<path d="M42 225 L50 211 M42 225 L34 211 M104 225 L112 211 M104 225 L96 211" fill="none" stroke="#586b82" stroke-width="2.5"/>'
+      +     '<path d="M50 211 L47 230 M34 211 L40 230 M112 211 L109 230 M96 211 L102 230" fill="none" stroke="#586b82" stroke-width="1.8"/>'
+      +   '</g>'
+      +   '<g class="push-left">'
+      +     '<g stroke="#a9805a" stroke-width="4.6" stroke-linecap="round" fill="none"><path d="M38 116 L14 92"/><path d="M25 101 L29 86"/></g>'
+      +     '<g stroke="#526a84" stroke-width="2.4" stroke-linecap="round" fill="none"><path d="M14 91 L4 226 M4 226 L0 232 M4 226 L10 226"/></g>'
+      +     '<circle cx="13" cy="91" r="7.5" fill="' + f.mitt + '"/>'
+      +   '</g>'
+      +   '<g class="push-right">'
+      +     '<g stroke="#a9805a" stroke-width="4.6" stroke-linecap="round" fill="none"><path d="M102 116 L126 92"/><path d="M115 101 L111 86"/></g>'
+      +     '<g stroke="#526a84" stroke-width="2.4" stroke-linecap="round" fill="none"><path d="M127 91 L138 226 M138 226 L134 232 M138 226 L144 226"/></g>'
+      +     '<circle cx="127" cy="91" r="7.5" fill="' + f.mitt + '"/>'
+      +   '</g>'
+      +   '<circle cx="70" cy="184" r="48" fill="url(#' + uid + ')" stroke="#b3cae4" stroke-width="1.6"/>'
+      +   '<circle cx="70" cy="122" r="37" fill="url(#' + uid + ')" stroke="#b3cae4" stroke-width="1.6"/>'
+      +   '<circle cx="70" cy="62" r="29" fill="url(#' + uid + ')" stroke="#b3cae4" stroke-width="1.6"/>'
+      +   '<g fill="' + f.btn + '">'
+      +     '<circle cx="70" cy="112" r="4.6"/>'
+      +     '<circle cx="70" cy="132" r="4.6"/>'
+      +     '<circle cx="70" cy="176" r="5.2"/>'
+      +   '</g>'
+      +   scarfSVG(f)
+      +   faceSVG()
+      +   hatSVG(f)
+      + '</svg>';
+  }
+  /* ---------- ёлка с подарком ---------- */
+  function treeSVG() {
+    var bulbs = [
+      [78, 132, "#ffd24a"], [122, 128, "#ff7a7a"], [100, 96, "#8fd6ff"],
+      [58, 190, "#ffd24a"], [100, 178, "#ff7a7a"], [142, 188, "#9be7a8"],
+      [44, 240, "#ffd24a"], [86, 252, "#8fd6ff"], [128, 246, "#ff7a7a"], [156, 238, "#9be7a8"]
+    ];
+    var b = "";
+    var i;
+    for (i = 0; i < bulbs.length; i++) {
+      b += '<circle class="bulb" cx="' + bulbs[i][0] + '" cy="' + bulbs[i][1] + '" r="4.2" fill="' + bulbs[i][2] + '" style="animation-delay:-' + (i * 0.26).toFixed(2) + 's"/>';
+    }
+    return ''
+      + '<svg class="tree-fig" viewBox="0 -340 200 680" preserveAspectRatio="xMidYMax meet" aria-hidden="true" focusable="false">'
+      +   '<defs>'
+      +     '<radialGradient id="treeGlow" cx="50%" cy="50%" r="50%">'
+      +       '<stop offset="0" stop-color="#fff9cf"/>'
+      +       '<stop offset=".45" stop-color="#ffd24a" stop-opacity=".55"/>'
+      +       '<stop offset="1" stop-color="#ffab24" stop-opacity="0"/>'
+      +     '</radialGradient>'
+      +     '<linearGradient id="trunkG" x1="0" y1="0" x2="1" y2="0">'
+      +       '<stop offset="0" stop-color="#8a5533"/>'
+      +       '<stop offset="1" stop-color="#5f3a22"/>'
+      +     '</linearGradient>'
+      +   '</defs>'
+      +   '<ellipse cx="100" cy="324" rx="88" ry="10" fill="#b7cfe8" opacity=".42"/>'
+      +   '<path d="M89 246 h22 v70 h-22 z" fill="url(#trunkG)"/>'
+      +   '<g transform="translate(-25 0) scale(1.25 1)">'
+      +   '<path d="M100 132 L14 272 Q100 290 186 272 Z" fill="#266449" transform="translate(0 -324) scale(1 2)"/>'
+      +   '<path d="M100 78 L28 214 Q100 230 172 214 Z" fill="#2f7256" transform="translate(0 -324) scale(1 2)"/>'
+      +   '<path d="M100 26 L44 168 Q100 184 156 168 Z" fill="#3a8264" transform="translate(0 -324) scale(1 2)"/>'
+      +   '<g fill="none" stroke="#ffffff" stroke-width="7" stroke-linecap="round" opacity=".95" transform="translate(0 -324) scale(1 2)">'
+      +     '<path d="M14 272 Q100 290 186 272"/>'
+      +     '<path d="M28 214 Q100 230 172 214"/>'
+      +     '<path d="M44 168 Q100 184 156 168"/>'
+      +   '</g>'
+      +   '</g>'
+      +   '</g>'
+      +   b
+      +   '<circle class="star-glow" cx="100" cy="-278" r="34" fill="url(#treeGlow)"/>'
+      +   '<g class="rays" stroke="#ffe27a" stroke-width="2.4" stroke-linecap="round" transform="translate(0 -310)">'
+      +     '<line x1="100" y1="6" x2="100" y2="1"/>'
+      +     '<line x1="122" y1="10" x2="128" y2="4"/>'
+      +     '<line x1="78" y1="10" x2="72" y2="4"/>'
+      +     '<line x1="130" y1="32" x2="137" y2="32"/>'
+      +     '<line x1="70" y1="32" x2="63" y2="32"/>'
+      +   '</g>'
+      +   '<polygon points="100,-298 105.1,-285 119,-284.2 108.2,-275.3 111.8,-261.8 100,-269.4 88.2,-261.8 91.8,-275.3 81,-284.2 94.9,-285" fill="#ffd94a" stroke="#fff2b0" stroke-width="1.6" stroke-linejoin="round"/>'
+      +   '<g fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round">'
+      +     '<path class="spark" d="M56 -294 h9 M60.5 -298.5 v9"/>'
+      +     '<path class="spark" d="M140 -258 h8 M144 -262 v8" style="animation-delay:-0.9s"/>'
+      +   '</g>'
+      +   '<ellipse cx="100" cy="324" rx="62" ry="8" fill="#a9c4e0" opacity=".55"/>'
+      +   '<g class="gift-hit" tabindex="0" role="button" aria-label="Нажмите, чтобы открыть большой подарок">'
+      +   '<g class="gift-base">'
+      +   '<rect x="56" y="236" width="88" height="88" rx="3" fill="#c93b3b" stroke="#a92e2e" stroke-width="1.4"/>'
+      +   '<rect x="93" y="236" width="14" height="88" fill="#f2c352"/>'
+      +   '<rect x="56" y="244" width="88" height="5" fill="#ffffff" opacity=".14"/>'
+      +   '</g>'
+      +   '<g class="gift-lid">'
+      +   '<rect x="50" y="214" width="100" height="24" rx="5" fill="#db4a4a" stroke="#a92e2e" stroke-width="1.4"/>'
+      +   '<rect x="50" y="222" width="100" height="10" fill="#f2c352"/>'
+      +   '<rect x="50" y="214" width="100" height="5" rx="2.5" fill="#ffffff" opacity=".9"/>'
+      +   '</g>'
+      +   '<g class="gift-bow">'
+      +   '<ellipse cx="82" cy="207" rx="17" ry="10" transform="rotate(-16 82 207)" fill="#f6cc5c" stroke="#dda62e" stroke-width="1.5"/>'
+      +   '<ellipse cx="118" cy="207" rx="17" ry="10" transform="rotate(16 118 207)" fill="#f6cc5c" stroke="#dda62e" stroke-width="1.5"/>'
+      +   '<circle cx="100" cy="213" r="7.5" fill="#e8b93f" stroke="#dda62e" stroke-width="1.5"/>'
+      +   '</g>'
+      +   '<text class="gift-question" x="100" y="280" text-anchor="middle" font-family="Arial, Tahoma, sans-serif" font-size="68" font-weight="bold" fill="#ffd94a" stroke="#ffffff" stroke-width="2">?</text>'
+      +   '</g>'
+      + '</svg>';
+  }
+  /* ---------- звук ---------- */
+  var AudioCtor = window.AudioContext || window.webkitAudioContext;
+  var actx = null;
+  var master = null;
+  var muted = false;
+  var musicTimer = null;
+  var musicStep = 0;
+  var musicStarted = false;
+  var melody = [659.25, 659.25, 659.25, 659.25, 659.25, 659.25, 659.25, 783.99, 523.25, 587.33, 659.25, 0, 698.46, 698.46, 698.46, 698.46, 698.46, 659.25, 659.25, 659.25, 659.25, 587.33, 587.33, 659.25, 587.33, 783.99];
+  function playMusicNote(freq) {
+    if (!freq || muted) { return; }
+    var c = ensureAudio();
+    if (!c || !master) { return; }
+    var t = c.currentTime;
+    var o = c.createOscillator();
+    var g = c.createGain();
+    o.type = "sine";
+    o.frequency.setValueAtTime(freq, t);
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.linearRampToValueAtTime(0.055, t + 0.035);
+    g.gain.setValueAtTime(0.055, t + 0.20);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + 0.32);
+    o.connect(g);
+    g.connect(master);
+    o.start(t);
+    o.stop(t + 0.34);
+  }
+  function startMusic() {
+    if (musicStarted || muted) { return; }
+    var c = ensureAudio();
+    if (!c) { return; }
+    musicStarted = true;
+    musicTimer = window.setInterval(function () {
+      playMusicNote(melody[musicStep % melody.length]);
+      musicStep++;
+    }, 360);
+  }
+  function ensureAudio() {
+    if (!AudioCtor) { return null; }
+    if (!actx) {
+      try {
+        actx = new AudioCtor();
+        master = actx.createGain();
+        master.gain.value = 0.55;
+        master.connect(actx.destination);
+      } catch (e) {
+        actx = null;
+        master = null;
+      }
+    }
+    if (actx && actx.state === "suspended" && actx.resume) {
+      try { actx.resume(); } catch (e2) {}
+    }
+    return actx;
+  }
+  function noiseBurst(c, t, dur, freq, q, vol) {
+    var len = Math.max(1, Math.floor(c.sampleRate * dur));
+    var buf = c.createBuffer(1, len, c.sampleRate);
+    var d = buf.getChannelData(0);
+    var i;
+    for (i = 0; i < len; i++) { d[i] = (Math.random() * 2 - 1) * (1 - i / len); }
+    var src = c.createBufferSource();
+    src.buffer = buf;
+    var bp = c.createBiquadFilter();
+    bp.type = "bandpass";
+    bp.frequency.value = freq;
+    bp.Q.value = q;
+    var g = c.createGain();
+    g.gain.setValueAtTime(vol, t);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    src.connect(bp);
+    bp.connect(g);
+    g.connect(master);
+    src.start(t);
+    try { src.stop(t + dur + 0.02); } catch (e) {}
+  }
+  /* смех: четыре слога «ха-ха-ха-ха» с падающей высотой */
+  function playLaugh(c) {
+    var starts = [0, 0.15, 0.29, 0.42];
+    var i;
+    var t0 = c.currentTime;
+    for (i = 0; i < starts.length; i++) {
+      var t = t0 + starts[i];
+      var f = 235 * (1 - i * 0.07);
+      var o = c.createOscillator();
+      o.type = "sawtooth";
+      o.frequency.setValueAtTime(f * 1.2, t);
+      o.frequency.exponentialRampToValueAtTime(f * 0.85, t + 0.12);
+      var bp = c.createBiquadFilter();
+      bp.type = "bandpass";
+      bp.frequency.value = 800;
+      bp.Q.value = 4;
+      var g = c.createGain();
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.exponentialRampToValueAtTime(0.30 - i * 0.035, t + 0.014);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + 0.13);
+      o.connect(bp);
+      bp.connect(g);
+      g.connect(master);
+      o.start(t);
+      try { o.stop(t + 0.16); } catch (e) {}
+      noiseBurst(c, t, 0.05, 2600, 1.2, 0.05);
+    }
+  }
+  function wail(c, t, f0, dur) {
+    var o = c.createOscillator();
+    o.type = "triangle";
+    var lfo = c.createOscillator();
+    lfo.type = "sine";
+    lfo.frequency.value = 10;
+    var depth = c.createGain();
+    depth.gain.value = 16;
+    lfo.connect(depth);
+    depth.connect(o.frequency);
+    o.frequency.setValueAtTime(f0 * 1.3, t);
+    o.frequency.exponentialRampToValueAtTime(f0 * 0.92, t + dur * 0.62);
+    o.frequency.exponentialRampToValueAtTime(f0 * 1.06, t + dur);
+    var lp = c.createBiquadFilter();
+    lp.type = "lowpass";
+    lp.frequency.value = 1800;
+    var g = c.createGain();
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(0.19, t + 0.05);
+    g.gain.setValueAtTime(0.19, t + dur * 0.6);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    o.connect(lp);
+    lp.connect(g);
+    g.connect(master);
+    o.start(t);
+    lfo.start(t);
+    try { o.stop(t + dur + 0.05); lfo.stop(t + dur + 0.05); } catch (e) {}
+  }
+  /* плач: два всхлипа «уа-уа» */
+  function playCry(c) {
+    var t0 = c.currentTime;
+    wail(c, t0, 620, 0.55);
+    wail(c, t0 + 0.58, 545, 0.70);
+  }
+  function playSound(isBig) {
+    if (muted) { return; }
+    var c = ensureAudio();
+    if (!c || !master) { return; }
+    if (isBig) { playLaugh(c); } else { playCry(c); }
+  }
+  /* ---------- сборка ряда ---------- */
+  var row = document.getElementById("row");
+  var items = [];
+  function on(el, type, fn) {
+    if (el.addEventListener) { el.addEventListener(type, fn, false); }
+    else if (el.attachEvent) { el.attachEvent("on" + type, fn); }
+  }
+  for (var i = 0; i < FIGURES.length; i++) {
+    (function (idx) {
+      var f = FIGURES[idx];
+      var isBig = idx >= BIG_FROM;
+      var nm = NAMES[idx];
+      var el = document.createElement("div");
+      el.className = "snowman";
+      el.setAttribute("tabindex", "0");
+      el.setAttribute("role", "button");
+      el.setAttribute("aria-label", nm + (isBig ? ", большой снеговик — смеётся" : ", маленький снеговик — плачет"));
+      var stage = document.createElement("div");
+      stage.className = "stage";
+      var tiltEl = document.createElement("div");
+      tiltEl.className = "tilt";
+      tiltEl.style.transform = "rotate(" + f.tilt + "deg)";
+      var inner = document.createElement("div");
+      inner.className = "inner";
+      inner.innerHTML = svgFor(f, idx);
+      var figSvg = inner.getElementsByTagName("svg")[0];
+      if (figSvg) { figSvg.style.animationDuration = (5.2 + (idx % 3) * 0.7).toFixed(1) + "s"; }
+      if (figSvg) { figSvg.style.animationDelay = (-idx * 0.55).toFixed(2) + "s"; }
+      var nameEl = document.createElement("span");
+      nameEl.className = "name";
+      nameEl.style.color = f.nc;
+      nameEl.appendChild(document.createTextNode(nm));
+      tiltEl.appendChild(inner);
+      stage.appendChild(tiltEl);
+      el.appendChild(stage);
+      el.appendChild(nameEl);
+      function activate() {
+        el.className = "snowman " + (isBig ? "smile" : "cry");
+        void el.offsetWidth;                    /* перезапуск анимации */
+        el.className += " jump";
+        playSound(isBig);
+      }
+      on(el, "click", activate);
+      on(el, "touchstart", function () {});
+      on(el, "keydown", function (e) {
+        var k = e.key || e.keyCode;
+        if (k === "Enter" || k === " " || k === "Spacebar" || k === 13 || k === 32) {
+          if (e.preventDefault) { e.preventDefault(); }
+          activate();
+        }
+      });
+      on(el, "animationend", function (e) {
+        var n = e.animationName || (e.originalEvent && e.originalEvent.animationName);
+        if (n === "jump" || n === "shklov-flight") { el.className = el.className.replace(/\s*(jump|shklov-jump)/g, ""); }
+      });
+      row.appendChild(el);
+      items.push({ el: el, stage: stage, name: nameEl, f: f });
+    })(i);
+  }
+  /* ---------- ёлка справа ---------- */
+  var treeParts = null;
+  (function () {
+    var wrap = document.createElement("div");
+    wrap.className = "xtree";
+    var stage = document.createElement("div");
+    stage.className = "stage";
+    stage.innerHTML = treeSVG();
+    var label = document.createElement("span");
+    label.className = "name";
+    label.style.color = "#a9700c";
+    label.appendChild(document.createTextNode("Новый год"));
+    wrap.appendChild(stage);
+    wrap.appendChild(label);
+    row.appendChild(wrap);
+    treeParts = { el: wrap, stage: stage, name: label };
+    var gift = stage.querySelector ? stage.querySelector(".gift-hit") : null;
+    if (!gift) {
+      var allGroups = stage.getElementsByTagName("g");
+      var gi;
+      for (gi = 0; gi < allGroups.length; gi++) {
+        if ((" " + allGroups[gi].getAttribute("class") + " ").indexOf(" gift-hit ") !== -1) { gift = allGroups[gi]; break; }
+      }
+    }
+    function openGift() {
+      wrap.className = "xtree";
+      void wrap.offsetWidth;
+      wrap.className = "xtree open";
+    }
+    if (gift) {
+      on(gift, "click", openGift);
+      on(gift, "keydown", function (e) {
+        var key = e.key || e.keyCode;
+        if (key === "Enter" || key === " " || key === 13 || key === 32) {
+          if (e.preventDefault) { e.preventDefault(); }
+          openGift();
+        }
+      });
+      on(gift, "animationend", function (e) {
+        if (e.animationName === "gift-hop" || e.animationName === "question-pop") {
+          setTimeout(function () { wrap.className = "xtree"; }, 1200);
+        }
+      });
+    }
+  })();
+  /* ---------- размеры под окно ---------- */
+  function layout() {
+    var printing = window.matchMedia && window.matchMedia("print").matches;
+    var vw = document.documentElement.clientWidth || window.innerWidth || 960;
+    var vh = window.innerHeight || document.documentElement.clientHeight || 700;
+    var avail = vw - 34;
+    var H = printing ? 82 : Math.min(vh * 0.24, vw * 0.095, 190);
+    if (H * 9.43 > avail) { H = avail / 9.43; }
+    if (H < 68) { H = 68; }
+    H = Math.round(H);
+    var fs = Math.round(H * 0.085);
+    if (fs < 9) { fs = 9; }
+    if (fs > 17) { fs = 17; }
+    var gap = Math.max(10, Math.round(H * 0.39));
+    var j;
+    for (j = 0; j < items.length; j++) {
+      var it = items[j];
+      var h = Math.round(H);
+      var w = Math.round(h * 0.5834);
+      it.stage.style.height = h + "px";
+      it.stage.style.width = w + "px";
+      it.el.style.marginLeft = Math.round(gap / 2) + "px";
+      it.el.style.marginRight = Math.round(gap / 2) + "px";
+      it.name.style.fontSize = fs + "px";
+    }
+    if (treeParts) {
+      var th = Math.round(H * 2);
+      var tw = Math.round(th * 1.52);
+      treeParts.stage.style.height = th + "px";
+      treeParts.stage.style.width = tw + "px";
+      treeParts.el.style.marginLeft = Math.round(gap * 1.4) + "px";
+      treeParts.el.style.marginRight = "0px";
+      for (var k = 0; k < items.length; k++) {
+        items[k].el.style.position = "relative";
+        items[k].el.style.left = Math.round(gap * 0.35) + "px";
+      }
+      treeParts.name.style.fontSize = fs + "px";
+    }
+  }
+  layout();
+  on(window, "resize", layout);
+  on(window, "beforeprint", layout);
+  on(window, "afterprint", layout);
+  on(window, "orientationchange", function () { setTimeout(layout, 120); });
+  /* ---------- кнопка звука ---------- */
+  var muteBtn = document.getElementById("mute");
+  if (muteBtn) {
+    on(muteBtn, "click", function () {
+      muted = !muted;
+      muteBtn.innerHTML = muted ? "Звук: выключен" : "Звук: включён";
+      if (muted) {
+        if (musicTimer) { window.clearInterval(musicTimer); musicTimer = null; }
+        musicStarted = false;
+        if (master && actx) { master.gain.setTargetAtTime(0, actx.currentTime, 0.03); }
+      } else {
+        var c = ensureAudio();
+        if (c && master) {
+          master.gain.setTargetAtTime(0.55, c.currentTime, 0.03);
+          noiseBurst(c, c.currentTime, 0.06, 2200, 1.4, 0.04);
+          startMusic();
+        }
+      }
+    });
+  }
+  on(document, "pointerdown", startMusic);
+  on(document, "keydown", startMusic);
+  /* ---------- снегопад ---------- */
+  var layer = document.querySelector ? document.querySelector(".snow") : null;
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (layer && !reduce) {
+    for (var s = 0; s < 44; s++) {
+      var flake = document.createElement("i");
+      var size = 2 + Math.random() * 4;
+      flake.style.left = (Math.random() * 100).toFixed(2) + "%";
+      flake.style.width = size.toFixed(1) + "px";
+      flake.style.height = size.toFixed(1) + "px";
+      flake.style.opacity = (0.35 + Math.random() * 0.55).toFixed(2);
+      flake.style.animationDuration = (7 + Math.random() * 9).toFixed(1) + "s";
+      flake.style.animationDelay = (-Math.random() * 16).toFixed(1) + "s";
+      layer.appendChild(flake);
+    }
+  }
+})();
+</script>
+</body>
+</html>
